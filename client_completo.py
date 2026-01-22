@@ -74,70 +74,6 @@ def ver_historico():
     
     input("Pressione Enter para voltar...")
 
-def listar_playlists():
-    os.system('cls' if os.name == 'nt' else 'clear')
-    print("=== PLAYLISTS ===\n")
-    
-    resposta = msg_system.call_rpc('fila_gateway', {
-        "servico": "playlists",
-        "acao": "listar"
-    })
-    
-    if resposta['status'] == 'sucesso':
-        playlists = resposta['playlists']
-        if playlists:
-            for pl in playlists:
-                print(f"\n📋 {pl['nome']} (ID: {pl['id']}) - {len(pl['musicas'])} músicas")
-                if pl['musicas']:
-                    exibir_tabela(pl['musicas'], ['id', 'titulo', 'artista'])
-        else:
-            print("Nenhuma playlist criada.\n")
-    else:
-        print(f"Erro: {resposta.get('msg')}\n")
-    
-    input("Pressione Enter para voltar...")
-
-def criar_playlist():
-    os.system('cls' if os.name == 'nt' else 'clear')
-    print("=== CRIAR PLAYLIST ===\n")
-    
-    nome = input("Digite o nome da playlist: ").strip()
-    if not nome:
-        return
-    
-    resposta = msg_system.call_rpc('fila_gateway', {
-        "servico": "playlists",
-        "acao": "criar",
-        "nome": nome
-    })
-    
-    if resposta['status'] == 'sucesso':
-        print(f"\n✓ {resposta.get('msg')}\n")
-    else:
-        print(f"Erro: {resposta.get('msg')}\n")
-    
-    input("Pressione Enter para voltar...")
-
-def limpar_historico():
-    os.system('cls' if os.name == 'nt' else 'clear')
-    print("=== LIMPAR HISTÓRICO ===\n")
-    
-    confirma = input("Tem certeza? (s/n): ").lower()
-    if confirma != 's':
-        return
-    
-    resposta = msg_system.call_rpc('fila_gateway', {
-        "servico": "historico",
-        "acao": "limpar"
-    })
-    
-    if resposta['status'] == 'sucesso':
-        print(f"\n✓ {resposta.get('msg')}\n")
-    else:
-        print(f"Erro: {resposta.get('msg')}\n")
-    
-    input("Pressione Enter para voltar...")
-
 def menu_principal():
     while True:
         os.system('cls' if os.name == 'nt' else 'clear')
@@ -146,10 +82,7 @@ def menu_principal():
         print("=" * 50)
         print("1. Buscar música")
         print("2. Ver histórico")
-        print("3. Listar playlists")
-        print("4. Criar playlist")
-        print("5. Limpar histórico")
-        print("0. Sair")
+        print("3. Sair")
         print("=" * 50)
         
         opcao = input("\nEscolha uma opção: ").strip()
@@ -159,12 +92,6 @@ def menu_principal():
         elif opcao == '2':
             ver_historico()
         elif opcao == '3':
-            listar_playlists()
-        elif opcao == '4':
-            criar_playlist()
-        elif opcao == '5':
-            limpar_historico()
-        elif opcao == '0':
             print("\nAté logo! 👋\n")
             break
         else:
